@@ -39,8 +39,11 @@ git clone https://github.com/rocky6777/poe2-polish-translations.git   # (optiona
 git clone https://github.com/aianlinb/LibGGPK3.git                    # required dependency
 npm install
 # build the C# apply tool
-dotnet build ApplyPolish/ApplyPolish.csproj -c Release
+dotnet build ApplyPolish/ApplyPolish.csproj -c Release -p:EnableSourceLink=false -p:EnableSourceControlManagerQueries=false
 ```
+
+(The `-p:` switches turn off LibGGPK3's floating SourceLink reference, which otherwise
+needs the .NET 10 SDK.)
 
 ### Maintainer workflow
 ```powershell
@@ -51,7 +54,8 @@ pwsh -File .\publish-translations.ps1
 # build the downloadable installer zip:
 pwsh -File .\package.ps1            # -> dist\PoE2-Polish-Patch.zip
 ```
-Edit `patcher.config.json` to point at your own translations repo.
+The scripts find the game through Steam (any library); pass `-Poe2Dir` or set `POE2_DIR`
+to override. Edit `patcher.config.json` to point at your own translations repo.
 
 ## Layout
 | Path | Purpose |

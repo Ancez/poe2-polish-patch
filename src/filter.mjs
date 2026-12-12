@@ -80,7 +80,9 @@ export async function buildFilterDict({ srcBalanceDir, cache, schema } = {}) {
       let buf;
       try { buf = readFileSync(path.join(srcBalanceDir, table + '.datc64')); }
       catch { continue; }
-      const cols = readScalarStrings(buf, table, schema, ValidFor.PoE2);
+      let cols;
+      try { cols = readScalarStrings(buf, table, schema, ValidFor.PoE2); }
+      catch (e) { console.warn(`(loot-filter dictionary: skipping ${table}: ${e.message})`); continue; }
       const nameSet = group === 'item' ? tableSet[table] : out.modNames;
       for (const en of cols[col]) {
         if (!en) continue;

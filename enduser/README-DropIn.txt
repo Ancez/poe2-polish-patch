@@ -79,9 +79,10 @@ HOW TO UNDO IT  (or if anything looks broken)
 --------------------------------------------------------------------------
 IMPORTANT — GAME VERSION
 --------------------------------------------------------------------------
-  This patch is built for ONE specific game version. The index must match
-  the exact bundles your install has. After a Path of Exile 2 update the
-  index will no longer match and the game may fail to start or show errors
+  This patch is built for ONE specific game version: {{BUILD}}.
+  The index must match the exact bundles your install has. After a Path of
+  Exile 2 update the index will no longer match and the game may fail to
+  start or show errors
   -> just Verify integrity of game files to restore the original, and grab
   a rebuilt drop-in.
 
