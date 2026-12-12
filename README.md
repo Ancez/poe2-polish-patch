@@ -30,6 +30,10 @@ read English .datc64  ->  translate (free Google, cached, placeholder-safe)
   asset paths/URLs, internal identifiers, **executable scripts**, and **engine key columns**
   (single-token columns such as `BuffDefinitions.Implementation`, recognised from their
   values) — translating any of those crashes the client; see that file's comments.
+- Machine translation gets game terms wrong ("Party" as a celebration, a Well as "Cóż").
+  `src/fixes.pl.json` holds about 43,000 reviewed corrections that replace the cached Polish,
+  following the term list in `src/glossary.pl.md`. Each fix passes the same markup check as
+  a translation, so a bad fix can only keep the old Polish, never break a file.
 - The writer is **append-only** and round-trip tested; `build.mjs` keeps a pristine English
   backup and re-stages any table whose live copy drifted, so re-runs self-heal.
 
@@ -65,6 +69,8 @@ to override. Edit `patcher.config.json` to point at your own translations repo.
 | `src/datWriter.mjs` | append-only `.datc64` string patcher (round-trip tested) |
 | `src/translate.mjs` | en→pl, batched free-Google + on-disk cache + markup safety net |
 | `src/translatable.mjs` | what's safe to translate (the crash guards live here) |
+| `src/fixes.pl.json` | reviewed corrections that win over the machine translation (`src/fixes.mjs`) |
+| `src/glossary.pl.md` | the Polish game terms the corrections follow |
 | `src/remote.mjs` | auto-update translations from the data repo |
 | `ApplyPolish/` | C# tool: repacks staging into `Bundles2` (needs oo2core) |
 | `enduser/` | the installer scripts shipped to players |
