@@ -18,10 +18,12 @@
   where you forgot.
 #>
 param(
-  [string]$GameDir = 'D:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2',
+  [string]$GameDir,            # default: found via Steam (see enduser\Poe2Install.ps1)
   [string]$OutDir  = (Join-Path $PSScriptRoot 'dist')
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'enduser\Poe2Install.ps1')
+$GameDir = Find-Poe2 $GameDir
 
 $srcBundles = Join-Path $GameDir 'Bundles2'
 $index      = Join-Path $srcBundles '_.index.bin'
@@ -44,7 +46,12 @@ New-Item -ItemType Directory -Force (Join-Path $dest 'LibGGPK3') | Out-Null
 Write-Host '== Copying patched index + Polish data ==' -ForegroundColor Cyan
 Copy-Item $index (Join-Path $dest '_.index.bin')
 $bundles | ForEach-Object { Copy-Item $_.FullName (Join-Path $dest 'LibGGPK3' $_.Name) }
-Copy-Item (Join-Path $PSScriptRoot 'enduser\README-DropIn.txt') (Join-Path $pkg 'README.txt')
+# Stamp the game build into the README: the index only fits that exact build, and an
+# old drop-in over a newer game crashes it at start-up (Languages.dat bad allocation).
+$readme = Get-Content (Join-Path $PSScriptRoot 'enduser\README-DropIn.txt') -Raw
+$build  = Get-Poe2Build $GameDir
+$readme = $readme.Replace('{{BUILD}}', $(if ($build) { "Steam build $build" } else { 'the build it was made from (unknown)' }))
+Set-Content (Join-Path $pkg 'README.txt') $readme -NoNewline -Encoding utf8
 
 # Loot-filter localizer (pure PowerShell, no deps) + dictionary from build.mjs.
 $fdict = Join-Path $PSScriptRoot 'out\filter-dict.pl.json'
