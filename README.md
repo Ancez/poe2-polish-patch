@@ -27,8 +27,9 @@ read English .datc64  ->  translate (free Google, cached, placeholder-safe)
 - Translations live in a **separate data repo** and are pulled via `src/remote.mjs`
   (`manifest.json` version check → download `translations.pl.json.gz`). Offline-safe.
 - Only genuine **display text** is translated. `src/translatable.mjs` excludes Id columns,
-  asset paths/URLs, internal identifiers, and **executable scripts** (translating those
-  crashes the client — learned the hard way; see that file's comments).
+  asset paths/URLs, internal identifiers, **executable scripts**, and **engine key columns**
+  (single-token columns such as `BuffDefinitions.Implementation`, recognised from their
+  values) — translating any of those crashes the client; see that file's comments.
 - The writer is **append-only** and round-trip tested; `build.mjs` keeps a pristine English
   backup and re-stages any table whose live copy drifted, so re-runs self-heal.
 
