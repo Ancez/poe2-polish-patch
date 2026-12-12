@@ -15,6 +15,7 @@ import { pathToFileURL } from 'url';
 import { loadSchema, ValidFor, POE2_LANG_PATH } from './schema.mjs';
 import { patchTable, readScalarStrings } from './datWriter.mjs';
 import { translateMany } from './translate.mjs';
+import { loadFixes, applyFixes } from './fixes.mjs';
 import { shouldTranslate, valueIsNonText, noteTableColumns } from './translatable.mjs';
 import { collectCsdStrings, patchCsd } from './csd.mjs';
 import { buildFilterDict } from './filter.mjs';
@@ -308,6 +309,10 @@ async function main() {
     },
   });
   process.stdout.write('\n');
+
+  // Reviewed corrections (src/fixes.pl.json) replace the machine translation.
+  const fx = applyFixes(map, await loadFixes());
+  console.log(`Applied ${fx.applied.toLocaleString()} reviewed fixes${fx.rejected ? ` (${fx.rejected} skipped for broken markup)` : ''}.`);
 
   // Font workaround: the game font has no glyph for U+0141 (capital "Ł"), so it
   // renders as nothing (an invisible character). Lowercase U+0142 ("ł") DOES
