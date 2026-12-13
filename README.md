@@ -4,23 +4,21 @@
 
 ## Polski
 
-Polski tekst w Path of Exile 2 (tłumaczenie maszynowe). Aktualne wydanie: wersja gry **1.0.0** (Steam build 27340507).
+Polski tekst w Path of Exile 2 (tłumaczenie maszynowe z poprawkami). Aktualne wydanie: wersja gry **1.0.0** (Steam build 27353744).
 
 ### Instalacja
 1. Zamknij Path of Exile 2.
-2. Pobierz `PoE2-Polish-DropIn.zip` z [Releases](https://github.com/Ancez/poe2-polish-patch/releases).
-3. W Steam kliknij prawym przyciskiem Path of Exile 2 → **Zarządzaj** → **Przeglądaj pliki lokalne**.
-4. Skopiuj `Bundles2\_.index.bin` w bezpieczne miejsce. To twoja kopia do cofnięcia zmian.
-5. Rozpakuj pobrany plik i skopiuj jego folder `Bundles2` do folderu gry. Wybierz **Zastąp**.
-6. Uruchom grę → **Opcje** (Options) → **Język** (Language) → **English**. Gra pokazuje teraz polski tekst.
+2. Pobierz `PoE2-Polish-DropIn.zip` z [Releases](https://github.com/Ancez/poe2-polish-patch/releases) i rozpakuj całe archiwum.
+3. Kliknij dwukrotnie `Install.bat`. Sam znajdzie grę, zrobi kopię zapasową i zainstaluje łatkę. Jeśli twoja wersja gry nie pasuje do łatki, niczego nie zmieni.
+4. Uruchom grę → **Opcje** (Options) → **Język** (Language) → **English**. Gra pokazuje teraz polski tekst.
 
 Nazwy przedmiotów zostają po angielsku, żeby mieściły się w opisach i zgadzały ze stroną handlu.
 
 ### Cofnięcie
-Steam → prawy przycisk na Path of Exile 2 → **Właściwości** → **Zainstalowane pliki** → **Sprawdź spójność plików gry** (Verify integrity of game files).
+Kliknij dwukrotnie `Uninstall.bat`. Albo w Steam: prawy przycisk na Path of Exile 2 → **Właściwości** → **Zainstalowane pliki** → **Sprawdź spójność plików gry** (Verify integrity of game files).
 
 ### Po aktualizacji gry
-Ze starą łatką gra się nie uruchomi. Cofnij zmiany (jak wyżej), a potem zainstaluj wydanie dla nowej wersji gry (wersja jest w tytule wydania).
+Steam zwykle sam przywraca oryginalny plik, więc gra wraca do angielskiego. Pobierz wydanie dla nowej wersji gry (wersja jest w tytule wydania); `Install.bat` nie zainstaluje starego.
 
 ### Filtr przedmiotów
 1. Przeciągnij swój plik `.filter` na `LootFilter\Translate-Filter.bat` (jest w archiwum).
@@ -32,23 +30,21 @@ Projekt nieoficjalny, niezwiązany z Grinding Gear Games. Zmiana plików gry nar
 
 ## English
 
-Puts Polish text in Path of Exile 2 (machine translated). Current release: game version **1.0.0** (Steam build 27340507).
+Puts Polish text in Path of Exile 2 (machine translated, then corrected). Current release: game version **1.0.0** (Steam build 27353744).
 
 ### Install
 1. Close Path of Exile 2.
-2. Download `PoE2-Polish-DropIn.zip` from [Releases](https://github.com/Ancez/poe2-polish-patch/releases).
-3. In Steam, right-click Path of Exile 2 → **Manage** → **Browse local files**.
-4. Copy `Bundles2\_.index.bin` somewhere safe. That's your undo.
-5. Unzip the download and copy its `Bundles2` folder into the game folder. Choose **Replace**.
-6. Start the game → **Options** → **Language** → **English**. It now shows Polish.
+2. Download `PoE2-Polish-DropIn.zip` from [Releases](https://github.com/Ancez/poe2-polish-patch/releases) and unzip all of it.
+3. Double-click `Install.bat`. It finds the game, backs up your original file and installs the patch. If your game version doesn't match the patch, it changes nothing.
+4. Start the game → **Options** → **Language** → **English**. It now shows Polish.
 
 Item names stay English so they fit the tooltips and match the trade site.
 
 ### Undo
-Steam → right-click Path of Exile 2 → **Properties** → **Installed Files** → **Verify integrity of game files**.
+Double-click `Uninstall.bat`. Or in Steam: right-click Path of Exile 2 → **Properties** → **Installed Files** → **Verify integrity of game files**.
 
 ### After a game update
-The game won't start with an old patch. Do the Undo step, then install the release made for the new version (the version is in the release title).
+Steam usually puts the original file back itself, so the game goes back to English. Get the release made for the new version (the version is in the release title); `Install.bat` won't install an old one.
 
 ### Loot filter
 1. Drag your `.filter` file onto `LootFilter\Translate-Filter.bat` (in the zip).
