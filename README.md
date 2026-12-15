@@ -4,7 +4,7 @@
 
 ## Polski
 
-Polski tekst w Path of Exile 2 (tłumaczenie maszynowe z poprawkami). Aktualne wydanie: wersja gry **1.0.0** (Steam build 27353744).
+Polski tekst w Path of Exile 2 (tłumaczenie maszynowe z poprawkami). Aktualne wydanie: wersja gry **1.0.0** (Steam build 27404403).
 
 ### Instalacja
 1. Zamknij Path of Exile 2.
@@ -30,7 +30,7 @@ Projekt nieoficjalny, niezwiązany z Grinding Gear Games. Zmiana plików gry nar
 
 ## English
 
-Puts Polish text in Path of Exile 2 (machine translated, then corrected). Current release: game version **1.0.0** (Steam build 27353744).
+Puts Polish text in Path of Exile 2 (machine translated, then corrected). Current release: game version **1.0.0** (Steam build 27404403).
 
 ### Install
 1. Close Path of Exile 2.
