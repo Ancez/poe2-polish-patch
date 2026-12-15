@@ -33910,6 +33910,7 @@
  "[Poison] damage stored (cap)@{0}% ({1})": "Zgromadzone obrażenia od [Poison|Trucizny] (limit)@{0}% ({1})",
  "[Poison] duration on self": "Czas trwania [Poison|Zatrucia] na tobie",
  "[Poison] duration@{0}s": "Czas trwania [Poison|Trucizny]@{0} s",
+ "[Poison] has 2% more [BuffEffect|Effect] on targets per Festering Wound they have. Targets can have up to 20 Festering Wounds, each of which lasts for 8 seconds by default.": "[Poison|Trucizna] ma o 2% więcej [BuffEffect|efektu] na celach za każdą ropiejącą ranę, którą mają. Cele mogą mieć do 20 ropiejących ran, z których każda domyślnie trwa 8 sekund.",
  "[Poison] inflicted is [NecroticPoison|Necrotic]": "Nakładana [Poison|Trucizna] jest [NecroticPoison|Nekrotyczna]",
  "[Poison] inflicted with this weapon is [NecroticPoison|Necrotic]": "[Poison|Trucizna] nakładana tą bronią jest [NecroticPoison|nekrotyczna]",
  "[Poison] on [Hit]": "[Poison|Zatruwasz] przy [Hit|trafieniu]",
