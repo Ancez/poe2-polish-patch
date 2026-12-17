@@ -6,6 +6,12 @@
 // byte-for-byte identical — minimal blast radius, no global reserialization.
 import { readDatFile, readColumn, getHeaderLength } from './poedat.mjs';
 import { importHeaders } from './schema.mjs';
+import { readFileSync } from 'fs';
+import * as path from 'path';
+
+// Checked cases where GGG appended columns before the community schema caught up
+// (see the file's _about).
+const APPENDED = JSON.parse(readFileSync(path.join(import.meta.dirname, 'appended-columns.json'), 'utf-8'));
 
 const TERMINATOR = Buffer.from([0, 0, 0, 0]); // 4 zero bytes (matches reader)
 
@@ -72,14 +78,18 @@ function datFileOf(bytes) {
 
 // Column headers for a table, or null when the schema can't describe its rows:
 // no schema row, an unknown column type, or a row width that differs from the
-// file's. Outdated or incomplete schema offsets would point every field at the
-// wrong bytes, so callers leave such a table alone instead of reading or writing it.
+// file's (unless appended-columns.json records that exact growth as checked).
+// Outdated or incomplete schema offsets would point every field at the wrong
+// bytes, so callers leave such a table alone instead of reading or writing it.
 function fittingHeaders(tableName, datFile, schema, validFor) {
   let headers;
   try { headers = importHeaders(tableName, datFile, schema, validFor); } catch { return null; }
   if (!headers?.length) return null;
   const last = headers[headers.length - 1];
-  return last.offset + getHeaderLength(last, datFile) === datFile.rowLength ? headers : null;
+  const width = last.offset + getHeaderLength(last, datFile);
+  if (width === datFile.rowLength) return headers;
+  const grown = APPENDED[tableName];
+  return grown && grown.schemaRowLength === width && grown.fileRowLength === datFile.rowLength ? headers : null;
 }
 
 // Read a table's scalar string columns as {name: values[]}. Throws when the schema
