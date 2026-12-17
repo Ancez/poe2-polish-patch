@@ -28,7 +28,10 @@ export function applyFixes(map, fixes) {
   let applied = 0, rejected = 0;
   for (const [en, pl] of Object.entries(fixes)) {
     if (!map.has(en)) continue; // not in this game version
-    if (!cacheEntryHealthy(en, pl) || pl.includes('"')) { rejected++; console.warn(`  fix skipped (markup): ${JSON.stringify(en).slice(0, 80)}`); continue; }
+    // A straight quote ends a string in a stat-description file, so a fix may only
+    // use one where the English has one too (a table string: search help tells
+    // players to type "phrase" in straight quotes). csd.mjs guards its own output.
+    if (!cacheEntryHealthy(en, pl) || (pl.includes('"') && !en.includes('"'))) { rejected++; console.warn(`  fix skipped (markup): ${JSON.stringify(en).slice(0, 80)}`); continue; }
     map.set(en, preserveEdges(en, pl));
     applied++;
   }
