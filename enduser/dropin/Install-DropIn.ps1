@@ -6,15 +6,18 @@
 # ("Failed to create resource Data/Balance/Languages.dat (Buffer Underflow)").
 # So before touching anything this checks, against patch.json (written by
 # package-dropin.ps1):
-#   - Steam's build id of the install equals the build the patch was made for;
-#   - the live _.index.bin is that build's clean index (its SHA-256), or this very
-#     patch already installed, or an older patch whose clean backup for this build
-#     is still here (then that backup is put back first).
-# Anything else installs nothing. The clean index is kept as
+#   - the live _.index.bin is the clean index the patch was made from (its
+#     SHA-256), or this very patch already installed;
+#   - or, on the build the patch was made for, an older patch whose clean backup
+#     for this build is still here (then that backup is put back first).
+# The index hash, not Steam's build id, decides: a game update that changes only
+# the programs (PathOfExileSteam.exe) leaves the index byte for byte the same,
+# and the patch still fits it. Anything else installs nothing. The clean index is kept as
 #   _.index.bin.<build>.backup, _.index.bin.<build>.backup (1), (2), ...
 # and the install is checked byte for byte afterwards; if the check fails, the
 # backup goes straight back. -Uninstall restores the newest backup of the current
-# build and removes the Polish data.
+# build (or, when this patch is what is installed, its clean index under any
+# build's name) and removes the Polish data.
 param(
   [switch]$Uninstall,
   [string]$Poe2Dir
@@ -48,9 +51,11 @@ if (-not $build) {
   Stop-With 'Nie mogę odczytać wersji gry ze Steam (appmanifest_2694490.acf).' "Can't read the game's Steam build (appmanifest_2694490.acf)."
 }
 
-# Newest backup of this build whose bytes match $want (any, when $want is empty).
+# Newest backup whose bytes match $want, under any build's name (the hash proves
+# it is the right file); with $want empty, the newest backup of this build.
 function Find-Backup([string]$want) {
-  Get-ChildItem -LiteralPath $bundles -File -Filter "_.index.bin.$build.backup*" |
+  $filter = if ($want) { '_.index.bin.*.backup*' } else { "_.index.bin.$build.backup*" }
+  Get-ChildItem -LiteralPath $bundles -File -Filter $filter |
     Sort-Object LastWriteTime -Descending |
     Where-Object { -not $want -or (Hash $_.FullName) -eq $want } |
     Select-Object -First 1
@@ -62,7 +67,15 @@ function Restore-Backup($bak) {
 
 # ---------------------------------------------------------------- uninstall
 if ($Uninstall) {
-  $bak = Find-Backup ''
+  # This very patch installed: its clean index is the one to put back, whatever
+  # build name the backup was saved under (a program-only update renames nothing).
+  $bak = $null
+  $manifestFile = Join-Path $PSScriptRoot 'patch.json'
+  if (Test-Path -LiteralPath $manifestFile) {
+    $m = Get-Content -LiteralPath $manifestFile -Raw | ConvertFrom-Json
+    if ((Hash $index) -eq $m.patchedIndexSha256) { $bak = Find-Backup $m.baseIndexSha256 }
+  }
+  if (-not $bak) { $bak = Find-Backup '' }
   if (-not $bak) {
     Stop-With "Brak kopii zapasowej dla wersji gry $build. W Steam: PoE2 -> Właściwości -> Zainstalowane pliki -> Sprawdź spójność plików gry." `
               "No backup for game build $build. In Steam: PoE2 -> Properties -> Installed Files -> Verify integrity of game files."
@@ -80,12 +93,16 @@ $newData = Join-Path $PSScriptRoot 'Bundles2\LibGGPK3\0.bundle.bin'
 if (-not (Test-Path -LiteralPath $newIndex) -or -not (Test-Path -LiteralPath $newData)) {
   Stop-With 'Brakuje plików łatki. Rozpakuj całe archiwum i uruchom Install.bat z rozpakowanego folderu.' 'Patch files are missing. Unzip the whole archive and run Install.bat from the unzipped folder.'
 }
-if ($build -ne [string]$manifest.build) {
+$live = Hash $index
+if ($build -ne [string]$manifest.build -and $live -ne $manifest.baseIndexSha256 -and $live -ne $manifest.patchedIndexSha256) {
   Stop-With "Ta łatka jest dla wersji gry $($manifest.build), a masz $build (gra dostała aktualizację). Pobierz nowsze wydanie: https://github.com/Ancez/poe2-polish-patch/releases" `
             "This patch is for game build $($manifest.build), but you have $build (the game was updated). Get a newer release: https://github.com/Ancez/poe2-polish-patch/releases"
 }
+if ($build -ne [string]$manifest.build) {
+  Say "Wersja gry $build, łatka z $($manifest.build): pliki danych gry są te same, więc pasuje." `
+      "Game build $build, patch made on $($manifest.build): the game's data files are the same, so it fits." 'Yellow'
+}
 
-$live = Hash $index
 if ($live -eq $manifest.patchedIndexSha256 -and (Test-Path -LiteralPath (Join-Path $libDir '0.bundle.bin')) -and
     (Hash (Join-Path $libDir '0.bundle.bin')) -eq $manifest.dataSha256) {
   Say 'Ta łatka jest już zainstalowana.' 'This patch is already installed.' 'Green'

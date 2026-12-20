@@ -11,10 +11,11 @@ HOW TO INSTALL
   1. CLOSE Path of Exile 2 completely.
   2. Unzip this whole archive somewhere (not inside the game folder).
   3. Double-click Install.bat. It finds the game through Steam, then:
-       - checks your game is exactly {{BUILD}} and that your
-         Bundles2\_.index.bin is that build's original file; if not, it
-         stops and changes NOTHING (an index made for another game version
-         crashes PoE2 at start-up);
+       - checks that your Bundles2\_.index.bin is the original file of
+         {{BUILD}} (a later update that changes only the game's programs
+         keeps that file, and the patch still fits); if not, it stops and
+         changes NOTHING (an index made for another game version crashes
+         PoE2 at start-up);
        - backs up your original index as
          Bundles2\_.index.bin.<build>.backup  (then "(1)", "(2)", ... if that
          name is taken);
